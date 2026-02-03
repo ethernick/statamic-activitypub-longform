@@ -1,0 +1,23 @@
+{
+    "name": "ethernick/activitypub-long-format",
+    "description": "ActivityPub Long Format Articles for Statamic",
+    "autoload": {
+        "psr-4": {
+            "Ethernick\\ActivityPubLongFormat\\": "src/"
+        }
+    },
+    "require": {
+        "ethernick/activitypub-core": "*"
+    },
+    "extra": {
+        "statamic": {
+            "name": "ActivityPub Long Format",
+            "description": "ActivityPub Long Format Articles"
+        },
+        "laravel": {
+            "providers": [
+                "Ethernick\\ActivityPubLongFormat\\ActivityPubLongFormatServiceProvider"
+            ]
+        }
+    }
+}
