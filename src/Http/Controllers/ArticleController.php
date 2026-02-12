@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Ethernick\ActivityPubLongFormat\Http\Controllers;
 
 use Ethernick\ActivityPubCore\Contracts\ActivityHandlerInterface;
@@ -19,7 +21,7 @@ class ArticleController extends BaseObjectController implements ActivityHandlerI
         ];
     }
 
-    protected function getCollectionSlug()
+    protected function getCollectionSlug(): ?string
     {
         return 'articles';
     }
@@ -34,7 +36,7 @@ class ArticleController extends BaseObjectController implements ActivityHandlerI
         return null;
     }
 
-    public function handleCreate(array $payload, $localActor, $externalActor)
+    public function handleCreate(array $payload, mixed $localActor, mixed $externalActor): bool
     {
         Log::info("ArticleController: Handling Create Article");
         $object = $payload['object'] ?? null;
@@ -76,7 +78,7 @@ class ArticleController extends BaseObjectController implements ActivityHandlerI
         return false;
     }
 
-    public function handleUpdate(array $payload, $localActor, $externalActor)
+    public function handleUpdate(array $payload, mixed $localActor, mixed $externalActor): bool
     {
         Log::info("ArticleController: Handling Update Article");
         $object = $payload['object'] ?? null;
@@ -120,7 +122,7 @@ class ArticleController extends BaseObjectController implements ActivityHandlerI
         return false;
     }
 
-    public function handleDelete(array $payload, $localActor, $externalActor)
+    public function handleDelete(array $payload, mixed $localActor, mixed $externalActor): bool
     {
         $object = $payload['object'] ?? null;
         $objectId = is_string($object) ? $object : ($object['id'] ?? null);
@@ -172,16 +174,16 @@ class ArticleController extends BaseObjectController implements ActivityHandlerI
             ->slug($uuid)
             ->date($date)
             ->data([
-                    'title' => $title,
-                    'content' => $content,
-                    'actor' => $authorActor->id(),
-                    'date' => $published,
-                    'activitypub_id' => $id,
-                    'activitypub_json' => json_encode($object),
-                    'is_internal' => false,
-                    'sensitive' => $sensitive,
-                    'summary' => $summary,
-                ]);
+                'title' => $title,
+                'content' => $content,
+                'actor' => $authorActor->id(),
+                'date' => $published,
+                'activitypub_id' => $id,
+                'activitypub_json' => json_encode($object),
+                'is_internal' => false,
+                'sensitive' => $sensitive,
+                'summary' => $summary,
+            ]);
 
         // Mentions
         $mentioned = [];
