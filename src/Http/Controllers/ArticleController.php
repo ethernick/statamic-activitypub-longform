@@ -26,14 +26,22 @@ class ArticleController extends BaseObjectController implements ActivityHandlerI
         return 'articles';
     }
 
-    protected function returnIndexView($actor)
+    protected function returnIndexView(\Statamic\Contracts\Entries\Entry $actor): mixed
     {
-        return null;
+        return null; // Articles are usually accessed via the outbox or profile
     }
 
-    protected function returnShowView($actor, $item)
+    protected function returnShowView(\Statamic\Contracts\Entries\Entry $actor, \Statamic\Contracts\Entries\Entry $item): mixed
     {
-        return null;
+        // For now return null or a specific view if needed
+        return (new \Statamic\View\View)
+            ->template('activitypub::article')
+            ->layout('layout')
+            ->with([
+                'actor' => $actor,
+                'article' => $item,
+                'title' => $item->get('title') ?? 'Article'
+            ]);
     }
 
     public function handleCreate(array $payload, mixed $localActor, mixed $externalActor): bool
