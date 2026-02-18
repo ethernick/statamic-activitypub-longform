@@ -1,5 +1,5 @@
 {
-    "name": "ethernick/activitypub-long-format",
+    "name": "ethernick/statamic-activitypub-long-format",
     "description": "ActivityPub Long Format Articles for Statamic",
     "autoload": {
         "psr-4": {
@@ -7,7 +7,7 @@
         }
     },
     "require": {
-        "ethernick/activitypub-core": "*"
+        "ethernick/statamic-activitypub-core": "*"
     },
     "extra": {
         "statamic": {
